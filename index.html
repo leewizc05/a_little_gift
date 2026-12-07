@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift From Me ♡</title>
+<style>
+:root {
+  --red: #a33d3d;
+  --green: #244b3b;
+  --cream: #fff8e9;
+  --gold: #d6ad68;
+  --pink: #e8b9ae;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: #493b31;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+button { font-family: inherit; cursor: pointer; }
+.snow {
+  position: fixed; inset: 0; pointer-events: none;
+  z-index: 10; overflow: hidden;
+}
+.flake {
+  position: absolute; top: -15px; color: white;
+  animation: fall linear infinite;
+  text-shadow: 0 0 5px #aaa;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+header {
+  background: var(--green);
+  color: var(--cream);
+  padding: 15px 10px;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+.hero {
+  min-height: 520px;
+  padding: 65px 20px;
+  background:
+    linear-gradient(#183c30aa,#183c30aa),
+    url("images/christmas.jpg") center/cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.hero .star { color: var(--gold); font-size: 30px; }
+.hero h1 {
+  font-size: clamp(38px,8vw,68px);
+  margin: 18px 0;
+  font-weight: normal;
+}
+.hero p { font-size: 17px; line-height: 1.8; }
+.main-btn {
+  background: var(--red); color: white;
+  border: 1px solid var(--gold);
+  padding: 15px 28px; border-radius: 30px;
+  font-size: 15px; margin-top: 20px;
+}
+.main-btn:hover { background: var(--green); }
+nav {
+  background: var(--green);
+  padding: 12px 5px;
+  display: flex; justify-content: center;
+  flex-wrap: wrap; gap: 8px;
+  position: sticky; top: 0; z-index: 5;
+}
+nav button {
+  border: 1px solid #ffffff55;
+  background: transparent; color: white;
+  padding: 10px 13px; border-radius: 20px;
+}
+nav button:hover { background: var(--red); }
+section {
+  display: none;
+  max-width: 850px;
+  margin: auto;
+  padding: 55px 20px;
+  min-height: 450px;
+}
+section.active { display: block; }
+h2 {
+  color: var(--red);
+  font-size: 34px;
+  font-weight: normal;
+}
+.subtitle { color: #89796a; font-style: italic; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 16px; margin-top: 30px;
+}
+.card {
+  background: white;
+  border: 1px solid #ead9c3;
+  border-radius: 14px;
+  padding: 22px 15px;
+  box-shadow: 0 5px 15px #61452a12;
+}
+.card button {
+  background: var(--green); color: white;
+  border: none; border-radius: 20px;
+  padding: 10px 18px; margin-top: 12px;
+}
+.message {
+  background: white;
+  border: 1px solid var(--gold);
+  padding: 25px; border-radius: 15px;
+  margin: 25px auto; max-width: 550px;
+  line-height: 1.9;
+}
+.photo {
+  width: 100%; max-width: 250px;
+  aspect-ratio: 4/3; object-fit: cover;
+  background: #eee0ce;
+  border: 8px solid white;
+  box-shadow: 0 4px 12px #0002;
+  transform: rotate(-2deg);
+  margin: 15px auto;
+}
+footer {
+  background: var(--green); color: white;
+  padding: 30px 15px; line-height: 2;
+}
+input[type=file] { max-width: 100%; }
+.small { font-size: 13px; color: #88786b; }
+@media(max-width:500px) {
+  .hero { min-height: 480px; }
+  nav button { font-size: 11px; padding: 9px; }
+}
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+
+<header>✦ A LITTLE CHRISTMAS SURPRISE ✦</header>
+
+<div class="hero" id="home">
+  <div class="star">✧ ❄ ✧</div>
+  <p>To my favorite human,</p>
+  <h1>A Little Gift<br>From Me ♡</h1>
+  <p>A little place filled with memories,<br>music and lots of love.</p>
+  <button class="main-btn" onclick="showPage('open')">
+    Open Your Gift 🎁
+  </button>
+  <p class="small" style="color:white">Made with love, just for you.</p>
+</div>
+
+<nav>
+  <button onclick="showPage('open')">💌 Open When...</button>
+  <button onclick="showPage('songs')">🎵 Song Time</button>
+  <button onclick="showPage('memories')">📸 Memories</button>
+  <button onclick="showPage('secret')">🎁 Secret Box</button>
+</nav>
+
+<section id="open" class="active">
+  <h2>Open When... 💌</h2>
+  <p class="subtitle">For every little moment in your life.</p>
+  <div class="grid" id="messages"></div>
+  <div class="message" id="messageResult">
+    Pick a little envelope above ♡
+  </div>
+</section>
+
+<section id="songs">
+  <h2>Our Little Soundtrack 🎵</h2>
+  <p class="subtitle">Some memories sound better as music.</p>
+  <div class="message">
+    <h3>Remember our songs?</h3>
+    <p>Every song reminds me of the fun times we shared.</p>
+    <p class="small">Add your recordings to the songs folder!</p>
+    <div id="songList"></div>
+  </div>
+</section>
+
+<section id="memories">
+  <h2>Memory Lane 📸</h2>
+  <p class="subtitle">Little moments, big memories.</p>
+  <div class="grid" id="photoGrid"></div>
+</section>
+
+<section id="secret">
+  <h2>A Little Surprise 🎁</h2>
+  <p class="subtitle">A random little reminder from me.</p>
+  <div class="message">
+    <div style="font-size:45px">🎄</div>
+    <h3 id="secretTitle">Ready for a surprise?</h3>
+    <p id="secretText">Click below to open your little gift.</p>
+    <img id="secretPhoto" class="photo" hidden alt="A special memory">
+    <br>
+    <button class="main-btn" onclick="surprise()">Surprise Me! ✨</button>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:25px">♡ ❄ ♡</div>
+  <p>No matter where life takes us,<br>you'll always have a little piece of me.</p>
+  <p>With love, always.</p>
+  <small>Christmas 2026</small>
+</footer>
+
+<script>
+// EDIT YOUR MESSAGES HERE
+const messages = [
+  {
+    emoji:"😭", title:"When you're sad",
+    text:"Hey, it's okay to have bad days. You are loved, appreciated, and never alone. I'm always cheering for you! ♡"
+  },
+  {
+    emoji:"🎤", title:"When you miss acapella",
+    text:"Remember all the songs we sang and all the fun we had? I'm so grateful we got to share those moments together!"
+  },
+  {
+    emoji:"🌟", title:"When you need courage",
+    text:"You are capable of amazing things. Believe in yourself as much as I believe in you!"
+  },
+  {
+    emoji:"😂", title:"When you need a laugh",
+    text:"This is your reminder that life is too short to be serious all the time. Go do something silly!"
+  },
+  {
+    emoji:"💌", title:"When you miss me",
+    text:"Distance doesn't change our friendship. You can always come back here and find a little reminder of me. I miss you too!"
+  },
+  {
+    emoji:"🎂", title:"On your birthday",
+    text:"Happy birthday!! I hope your day is full of happiness, laughter and everything you love!"
+  }
+];
+
+// EDIT YOUR PHOTO FILENAMES HERE
+const photos = [
+  {file:"photo1.jpg", caption:"One of my favorite memories ♡"},
+  {file:"photo2.jpg", caption:"So glad we made this memory!"},
+  {file:"photo3.jpg", caption:"More adventures to come!"}
+];
+
+// EDIT YOUR AUDIO FILENAMES HERE
+const songs = [
+  {title:"Our Song #1", file:"song1.mp3"},
+  {title:"Our Song #2", file:"song2.mp3"}
+];
+
+const messageContainer = document.getElementById("messages");
+messages.forEach((m,i)=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const title=document.createElement("h3");
+  title.textContent=m.emoji+" "+m.title;
+  const btn=document.createElement("button");
+  btn.textContent="Open ♡";
+  btn.onclick=()=>{
+    const result=document.getElementById("messageResult");
+    result.textContent="";
+    const heading=document.createElement("h3");
+    heading.textContent=m.title;
+    const paragraph=document.createElement("p");
+    paragraph.textContent=m.text;
+    result.append(heading,paragraph);
+  };
+  card.append(title,btn);
+  messageContainer.append(card);
+});
+
+const photoGrid=document.getElementById("photoGrid");
+photos.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const img=document.createElement("img");
+  img.className="photo";
+  img.src="images/"+p.file;
+  img.alt=p.caption;
+  const caption=document.createElement("p");
+  caption.textContent=p.caption;
+  card.append(img,caption);
+  photoGrid.append(card);
+});
+
+const songList=document.getElementById("songList");
+songs.forEach(s=>{
+  const wrapper=document.createElement("div");
+  wrapper.className="card";
+  const heading=document.createElement("h3");
+  heading.textContent="🎶 "+s.title;
+  const audio=document.createElement("audio");
+  audio.controls=true;
+  audio.src="songs/"+s.file;
+  audio.style.width="100%";
+  wrapper.append(heading,audio);
+  songList.append(wrapper);
+});
+
+function showPage(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("home").style.display="none";
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function surprise(){
+  const m=messages[Math.floor(Math.random()*messages.length)];
+  document.getElementById("secretTitle").textContent=m.emoji+" "+m.title;
+  document.getElementById("secretText").textContent=m.text;
+  const p=photos[Math.floor(Math.random()*photos.length)];
+  const img=document.getElementById("secretPhoto");
+  img.src="images/"+p.file;
+  img.hidden=false;
+}
+
+// Snow animation
+const snow=document.getElementById("snow");
+for(let i=0;i<35;i++){
+  const f=document.createElement("span");
+  f.className="flake";
+  f.textContent="❄";
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(8+Math.random()*12)+"px";
+  f.style.animationDuration=(6+Math.random()*10)+"s";
+  f.style.animationDelay=(-Math.random()*15)+"s";
+  snow.append(f);
+}
+</script>
+</body>
+</html>
