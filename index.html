@@ -1,1 +1,311 @@
-PLACEHOLDER
+今すぐ貼れる完全版を作ります。まずは元のデザインを保ち、ナビゲーションに **今日の気分** を追加する形です。
+
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift From Me ♡</title>
+<style>
+:root {
+  --red:#a33d3d;
+  --green:#244b3b;
+  --cream:#fff8e9;
+  --gold:#d6ad68;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:#493b31;
+  font-family:Georgia,"Yu Gothic",serif;
+  text-align:center;
+}
+button { font-family:inherit; cursor:pointer; }
+header {
+  background:var(--green);
+  color:var(--cream);
+  padding:15px 10px;
+  letter-spacing:3px;
+  font-size:12px;
+}
+.hero {
+  min-height:520px;
+  padding:65px 20px;
+  background:linear-gradient(#183c30aa,#183c30aa),
+    url("images/christmas.jpg") center/cover;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.hero h1 {
+  font-size:clamp(38px,8vw,68px);
+  margin:18px 0;
+  font-weight:normal;
+}
+.hero p { font-size:17px; line-height:1.8; }
+.main-btn {
+  background:var(--red);
+  color:white;
+  border:1px solid var(--gold);
+  padding:15px 28px;
+  border-radius:30px;
+  font-size:15px;
+  margin-top:20px;
+}
+nav {
+  background:var(--green);
+  padding:12px 5px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+nav button {
+  border:1px solid #ffffff55;
+  background:transparent;
+  color:white;
+  padding:10px 13px;
+  border-radius:20px;
+}
+nav button:hover { background:var(--red); }
+section {
+  display:none;
+  max-width:850px;
+  margin:auto;
+  padding:55px 20px;
+  min-height:450px;
+}
+section.active { display:block; }
+h2 {
+  color:var(--red);
+  font-size:34px;
+  font-weight:normal;
+}
+.subtitle { color:#89796a; font-style:italic; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;
+  margin-top:30px;
+}
+.card {
+  background:white;
+  border:1px solid #ead9c3;
+  border-radius:14px;
+  padding:22px 15px;
+  box-shadow:0 5px 15px #61452a12;
+}
+.card button {
+  background:var(--green);
+  color:white;
+  border:none;
+  border-radius:20px;
+  padding:10px 18px;
+  margin-top:12px;
+}
+.message {
+  background:white;
+  border:1px solid var(--gold);
+  padding:25px;
+  border-radius:15px;
+  margin:25px auto;
+  max-width:550px;
+  line-height:1.9;
+  white-space:pre-wrap;
+}
+footer {
+  background:var(--green);
+  color:white;
+  padding:30px 15px;
+  line-height:2;
+}
+.small { font-size:13px; color:#88786b; }
+.mood-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px;
+  margin:30px auto;
+  max-width:650px;
+}
+.mood-grid button {
+  background:white;
+  color:var(--green);
+  border:1px solid var(--gold);
+  border-radius:16px;
+  padding:18px 10px;
+  font-size:16px;
+}
+.mood-grid button:hover {
+  background:var(--pink);
+  color:#493b31;
+}
+.lyric {
+  color:#7b6857;
+  font-style:italic;
+  border-top:1px solid #ead9c3;
+  padding-top:18px;
+  margin-top:18px;
+}
+@media(max-width:500px) {
+  .hero { min-height:480px; }
+  nav button { font-size:11px; padding:9px; }
+}
+</style>
+</head>
+<body>
+<header>✦ A LITTLE CHRISTMAS SURPRISE ✦</header>
+
+<div class="hero" id="home">
+  <p>To my favorite human,</p>
+  <h1>A Little Gift<br>From Me ♡</h1>
+  <p>A little place filled with memories,<br>music and lots of love.</p>
+  <button class="main-btn" onclick="showPage('mood')">
+    Open Your Gift 🎁
+  </button>
+  <p class="small" style="color:white">Made with love, just for you.</p>
+</div>
+
+<nav>
+  <button onclick="showPage('open')">💌 Open When...</button>
+  <button onclick="showPage('mood')">🌤 今日の気分</button>
+  <button onclick="showPage('songs')">🎵 Song Time</button>
+  <button onclick="showPage('secret')">🎁 Secret Box</button>
+</nav>
+
+<section id="open" class="active">
+  <h2>Open When... 💌</h2>
+  <p class="subtitle">For every little moment in your life.</p>
+  <div class="grid" id="messages"></div>
+  <div class="message" id="messageResult">
+    Pick a little envelope above ♡
+  </div>
+</section>
+
+<section id="mood">
+  <h2>今の気分は？ 🌤</h2>
+  <p class="subtitle">気分を選ぶと、曲の一節とメッセージが届きます。</p>
+
+  <div class="mood-grid">
+    <button onclick="getAIMessage('sad')">😭 悲しい</button>
+    <button onclick="getAIMessage('lonely')">💌 寂しい</button>
+    <button onclick="getAIMessage('need_courage')">🌟 勇気が欲しい</button>
+    <button onclick="getAIMessage('laugh')">😂 笑いたい</button>
+    <button onclick="getAIMessage('miss_acapella')">🎤 アカペラが懐かしい</button>
+    <button onclick="getAIMessage('birthday')">🎂 特別な日</button>
+  </div>
+
+  <div class="message" id="aiResult">
+    気分を選んでね ♡
+  </div>
+</section>
+
+<section id="songs">
+  <h2>Our Little Soundtrack 🎵</h2>
+  <p class="subtitle">Some memories sound better as music.</p>
+  <div class="message" id="songList"></div>
+</section>
+
+<section id="secret">
+  <h2>A Little Surprise 🎁</h2>
+  <p class="subtitle">A random little reminder from me.</p>
+  <div class="message">
+    <h3 id="secretTitle">Ready for a surprise?</h3>
+    <p id="secretText">Click below to open your little gift.</p>
+    <button class="main-btn" onclick="surprise()">Surprise Me! ✨</button>
+  </div>
+</section>
+
+<footer>
+  <p>♡ ❄ ♡</p>
+  <p>No matter where life takes us,<br>you'll always have a little piece of me.</p>
+  <p>With love, always.</p>
+  <small>Christmas 2026</small>
+</footer>
+
+<script>
+const WORKER_URL = "https://round-fog-e62d.leewizc-05.workers.dev/";
+
+const lyricFragments = [
+  "想いが詰まったステージワンダーランドを夢に",
+  "私達は此処だよ。此処にずっと居るから",
+  "君と日々過ごした時間が宝物だよ",
+  "僕らは何回だってきっと",
+  "この空の向こうには希望が詰まっている",
+  "君に辿り着けないままで",
+  "世界は回り続ける",
+  "少し冷えた朝だ"
+];
+
+const messages = [
+  {emoji:"😭",title:"When you're sad",text:"Hey, it's okay to have bad days. You are loved, appreciated, and never alone. I'm always cheering for you! ♡"},
+  {emoji:"🎤",title:"When you miss acapella",text:"Remember all the songs we sang and all the fun we had? I'm so grateful we got to share those moments together!"},
+  {emoji:"🌟",title:"When you need courage",text:"You are capable of amazing things. Believe in yourself as much as I believe in you!"},
+  {emoji:"😂",title:"When you need a laugh",text:"Life is too short to be serious all the time. Go do something silly!"},
+  {emoji:"💌",title:"When you miss me",text:"Distance doesn't change our friendship. You can always come back here and find a little reminder of me."},
+  {emoji:"🎂",title:"On your birthday",text:"Happy birthday!! I hope your day is full of happiness, laughter and everything you love!"}
+];
+
+const messageContainer = document.getElementById("messages");
+messages.forEach((m)=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`<h3>${m.emoji} ${m.title}</h3><button>Open ♡</button>`;
+  card.querySelector("button").onclick=()=>{
+    document.getElementById("messageResult").innerHTML=
+      `<h3>${m.title}</h3><p>${m.text}</p>`;
+  };
+  messageContainer.append(card);
+});
+
+function showPage(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("home").style.display="none";
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function getAIMessage(mood){
+  const result=document.getElementById("aiResult");
+  const fragment=lyricFragments[
+    Math.floor(Math.random()*lyricFragments.length)
+  ];
+  result.innerHTML="<p>メッセージを考えています… ♡</p>";
+
+  try {
+    const response=await fetch(WORKER_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({mood, fragment})
+    });
+
+    if(!response.ok){
+      throw new Error("Worker request failed");
+    }
+
+    const data=await response.json();
+    result.innerHTML=
+      `<h3>For you ♡</h3><p>${data.message}</p>`+
+      `<p class="lyric">“${fragment}”</p>`;
+  } catch(error){
+    result.innerHTML=
+      `<h3>ごめんね</h3><p>メッセージを取得できませんでした。</p>`+
+      `<p class="lyric">“${fragment}”</p>`;
+  }
+}
+
+function surprise(){
+  const m=messages[Math.floor(Math.random()*messages.length)];
+  document.getElementById("secretTitle").textContent=m.emoji+" "+m.title;
+  document.getElementById("secretText").textContent=m.text;
+}
+</script>
+</body>
+</html>
+```
