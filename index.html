@@ -1,4 +1,3 @@
-今すぐ貼れる完全版を作ります。まずは元のデザインを保ち、ナビゲーションに **今日の気分** を追加する形です。
 
 ```html
 <!DOCTYPE html>
@@ -163,25 +162,25 @@ footer {
 <header>✦ A LITTLE CHRISTMAS SURPRISE ✦</header>
 
 <div class="hero" id="home">
-  <p>To my favorite human,</p>
+  <p>To one of the coolest and sweetest altos, Aspen,</p>
   <h1>A Little Gift<br>From Me ♡</h1>
   <p>A little place filled with memories,<br>music and lots of love.</p>
   <button class="main-btn" onclick="showPage('mood')">
     Open Your Gift 🎁
   </button>
-  <p class="small" style="color:white">Made with love, just for you.</p>
+  <p class="small" style="color:white">あなたがカーテンなら私は春風だよ.</p>
 </div>
 
 <nav>
   <button onclick="showPage('open')">💌 Open When...</button>
-  <button onclick="showPage('mood')">🌤 今日の気分</button>
+  <button onclick="showPage('mood')">🌤 Today's mood</button>
   <button onclick="showPage('songs')">🎵 Song Time</button>
   <button onclick="showPage('secret')">🎁 Secret Box</button>
 </nav>
 
 <section id="open" class="active">
   <h2>Open When... 💌</h2>
-  <p class="subtitle">For every little moment in your life.</p>
+  <p class="subtitle">いつまでもそばにいるよ</p>
   <div class="grid" id="messages"></div>
   <div class="message" id="messageResult">
     Pick a little envelope above ♡
@@ -202,7 +201,7 @@ footer {
   </div>
 
   <div class="message" id="aiResult">
-    気分を選んでね ♡
+    What's your mood today?? ♡
   </div>
 </section>
 
@@ -232,25 +231,27 @@ footer {
 <script>
 const WORKER_URL = "https://round-fog-e62d.leewizc-05.workers.dev/";
 
-const lyricFragments = [
-  "想いが詰まったステージワンダーランドを夢に",
-  "私達は此処だよ。此処にずっと居るから",
-  "君と日々過ごした時間が宝物だよ",
-  "僕らは何回だってきっと",
-  "この空の向こうには希望が詰まっている",
-  "君に辿り着けないままで",
-  "世界は回り続ける",
-  "少し冷えた朝だ"
-];
+async function getAIMessage(mood) {
+  const result = document.getElementById("aiResult");
 
-const messages = [
-  {emoji:"😭",title:"When you're sad",text:"Hey, it's okay to have bad days. You are loved, appreciated, and never alone. I'm always cheering for you! ♡"},
-  {emoji:"🎤",title:"When you miss acapella",text:"Remember all the songs we sang and all the fun we had? I'm so grateful we got to share those moments together!"},
-  {emoji:"🌟",title:"When you need courage",text:"You are capable of amazing things. Believe in yourself as much as I believe in you!"},
-  {emoji:"😂",title:"When you need a laugh",text:"Life is too short to be serious all the time. Go do something silly!"},
-  {emoji:"💌",title:"When you miss me",text:"Distance doesn't change our friendship. You can always come back here and find a little reminder of me."},
-  {emoji:"🎂",title:"On your birthday",text:"Happy birthday!! I hope your day is full of happiness, laughter and everything you love!"}
-];
+  result.innerHTML = "<p>考えています… ♡</p>";
+
+  const response = await fetch(
+    "https://round-fog-e62d.leewizc-05.workers.dev/",
+    {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ mood })
+    }
+  );
+
+  const data = await response.json();
+
+  result.innerHTML =
+    `<h3>For you ♡</h3>
+     <p>${data.message}</p>
+     <p class="lyric">「${data.fragment}」— ${data.song}</p>`;
+}
 
 const messageContainer = document.getElementById("messages");
 messages.forEach((m)=>{
