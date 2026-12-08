@@ -84,7 +84,7 @@ footer { background:var(--green); color:white; padding:30px 15px; line-height:2;
   border-radius:16px; padding:18px 10px; font-size:16px;
 }
 .mood-grid button:hover { background:#f3e5d2; color:#493b31; }
-.lyric { color:#7b6857; font-style:italic; border-top:1px solid #ead9c3; padding-top:18px; margin-top:18px; }
+
 .lyric {
   color:#7b6857;
   font-style:italic;
@@ -108,10 +108,10 @@ footer { background:var(--green); color:white; padding:30px 15px; line-height:2;
 }
 
 @media(max-width:500px) {
-@media(max-width:500px) {
   .hero { min-height:480px; }
   nav button { font-size:11px; padding:9px; }
 }
+</style>
 </style>
 </head>
 <body>
@@ -156,7 +156,18 @@ footer { background:var(--green); color:white; padding:30px 15px; line-height:2;
 <section id="songs">
   <h2>Our Little Soundtrack 🎵</h2>
   <p class="subtitle">Some memories sound better as music.</p>
-  <div class="message" id="songList">Our songs and memories ♡</div>
+  <div class="message" id="songList">
+  <div class="video-container">
+    <iframe
+      src="https://www.youtube.com/embed/VIDEO_ID"
+      title="Our song"
+      allow="accelerometer; autoplay; clipboard-write;
+             encrypted-media; gyroscope;
+             picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
 </section>
 
 <section id="secret">
