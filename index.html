@@ -1,5 +1,4 @@
 
-```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -253,17 +252,7 @@ async function getAIMessage(mood) {
      <p class="lyric">「${data.fragment}」— ${data.song}</p>`;
 }
 
-const messageContainer = document.getElementById("messages");
-messages.forEach((m)=>{
-  const card=document.createElement("div");
-  card.className="card";
-  card.innerHTML=`<h3>${m.emoji} ${m.title}</h3><button>Open ♡</button>`;
-  card.querySelector("button").onclick=()=>{
-    document.getElementById("messageResult").innerHTML=
-      `<h3>${m.title}</h3><p>${m.text}</p>`;
-  };
-  messageContainer.append(card);
-});
+
 
 function showPage(id){
   document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
@@ -272,34 +261,7 @@ function showPage(id){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-async function getAIMessage(mood){
-  const result=document.getElementById("aiResult");
-  const fragment=lyricFragments[
-    Math.floor(Math.random()*lyricFragments.length)
-  ];
-  result.innerHTML="<p>メッセージを考えています… ♡</p>";
 
-  try {
-    const response=await fetch(WORKER_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({mood, fragment})
-    });
-
-    if(!response.ok){
-      throw new Error("Worker request failed");
-    }
-
-    const data=await response.json();
-    result.innerHTML=
-      `<h3>For you ♡</h3><p>${data.message}</p>`+
-      `<p class="lyric">“${fragment}”</p>`;
-  } catch(error){
-    result.innerHTML=
-      `<h3>ごめんね</h3><p>メッセージを取得できませんでした。</p>`+
-      `<p class="lyric">“${fragment}”</p>`;
-  }
-}
 
 function surprise(){
   const m=messages[Math.floor(Math.random()*messages.length)];
@@ -309,4 +271,3 @@ function surprise(){
 </script>
 </body>
 </html>
-```
